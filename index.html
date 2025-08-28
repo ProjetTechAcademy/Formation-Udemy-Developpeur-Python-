@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formation Udemy "Développeur Python | Formation Complète 2025"</title>
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Définition de la police Inter pour une meilleure lisibilité */
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            /* Fond "Bleu Nuit qui brille" */
+            background: radial-gradient(circle at top left, #2c3e50, #1a2a3a, #0d1a2a);
+            animation: backgroundShift 20s ease infinite alternate; /* Animation subtile */
+        }
+
+        @keyframes backgroundShift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        /* Effet "brille" sur le titre */
+        .glowing-text {
+            background: linear-gradient(90deg, #FF6B6B, #FFA07A, #FFD700); /* Rose à Orange/Or */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 8px rgba(255, 107, 107, 0.7), 0 0 15px rgba(255, 160, 122, 0.5);
+            animation: glow 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 8px rgba(255, 107, 107, 0.7), 0 0 15px rgba(255, 160, 122, 0.5);
+            }
+            to {
+                text-shadow: 0 0 15px rgba(255, 107, 107, 1), 0 0 25px rgba(255, 160, 122, 0.8);
+            }
+        }
+
+        /* Assurez-vous que les titres avec LaTeX s'affichent correctement */
+        .latex-display {
+            display: inline;
+            font-style: italic;
+            margin-left: 0.5rem;
+        }
+        /* Style pour les éléments de la liste personnalisée */
+        .custom-list-item-container {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 0.75rem; /* Equivalent de space-y-3 */
+            padding: 0.5rem 0; /* Ajout d'un peu de padding pour chaque ligne */
+            transition: background-color 0.3s ease; /* Transition pour survol */
+        }
+        .custom-list-item-container:hover {
+            background-color: rgba(255, 255, 255, 0.05); /* Léger fond au survol */
+            border-radius: 0.5rem;
+        }
+        .custom-list-number {
+            font-weight: bold;
+            color: #87CEEB; /* Bleu ciel pour les numéros, pour contraster */
+            margin-right: 0.75rem; /* Espacement entre numéro et contenu */
+            flex-shrink: 0; /* Empêche le numéro de rétrécir */
+            min-width: 2rem; /* Assure un espace minimum pour les numéros à 3 chiffres */
+            text-align: right;
+            text-shadow: 0 0 5px rgba(135, 206, 235, 0.5); /* Petit effet de brillance */
+        }
+        .custom-list-content {
+            flex-grow: 1; /* Permet au contenu de prendre l'espace disponible */
+            margin-left: 0.25rem; /* Petit ajustement pour l'alignement */
+            color: #E0E0E0; /* Texte clair pour contraster avec le fond sombre */
+        }
+        .custom-checkbox {
+            margin-right: 0.5rem;
+            flex-shrink: 0;
+            width: 1.25rem; /* Taille du checkbox */
+            height: 1.25rem; /* Taille du checkbox */
+            border-radius: 0.25rem; /* Bordures arrondies */
+            accent-color: #FF6B6B; /* Couleur d'accentuation du checkbox (rose) */
+            cursor: pointer;
+            filter: drop-shadow(0 0 3px #FF6B6B); /* Léger halo sur le checkbox */
+        }
+        /* Style de la barre de progression */
+        #progressBar {
+            background: linear-gradient(90deg, #FF6B6B, #FFA07A); /* Dégradé rose-orange */
+            box-shadow: 0 0 10px rgba(255, 107, 107, 0.6); /* Effet de brillance */
+        }
+        #progressText {
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+        }
+
+        /* Styles pour la liste déroulante (select) */
+        .theme-select {
+            @apply w-full px-12 py-8 rounded-full font-bold text-3xl transition-all duration-300; /* Plus de padding, texte plus grand */
+            background: linear-gradient(135deg, #C23621, #E84118, #F05454); /* Dégradé de rouge plus profond et vif */
+            color: #FFFFFF; /* Texte blanc pour contraster avec le rouge */
+            border: 4px solid #FF0000; /* Bordure rouge vif */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.9), inset 0 0 20px rgba(255,0,0,0.7); /* Ombre externe plus forte, lueur interne plus intense */
+            appearance: none; /* Supprime le style par défaut du navigateur */
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            cursor: pointer;
+            padding-right: 5rem; /* Espace pour l'icône de flèche */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='2' stroke='%23FFFFFF' class='w-8 h-8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7' /%3E%3C/svg%3E"); /* Flèche personnalisée blanche plus grande */
+            background-repeat: no-repeat;
+            background-position: right 2.5rem center; /* Position de la flèche */
+            background-size: 2.2rem; /* Taille de la flèche */
+            filter: drop-shadow(0 0 15px rgba(255, 0, 0, 0.8)); /* Lueur rouge plus prononcée */
+            text-align: center; /* Tentative de centrer le texte */
+            text-align-last: center; /* Pour IE/Edge */
+        }
+        .theme-select:hover {
+            background: linear-gradient(135deg, #E84118, #F05454, #FF8C00); /* Dégradé plus clair et orange au survol */
+            border-color: #FF2222; /* Bordure rouge plus claire au survol */
+            box-shadow: 0 12px 35px rgba(0,0,0,1), inset 0 0 25px rgba(255, 0, 0, 1);
+            filter: drop-shadow(0 0 20px rgba(255, 0, 0, 1));
+        }
+        .theme-select option {
+            background-color: #1a2a3a; /* Fond des options (garde le bleu nuit pour les options individuelles) */
+            color: #E0E0E0;
+            padding: 1rem;
+        }
+        .theme-select option:hover {
+            background-color: #FF6B6B; /* Rose au survol des options */
+            color: white;
+        }
+
+
+        /* Styles pour les accordéons */
+        .accordion-header {
+            @apply flex justify-between items-center py-4 px-5 mt-3 rounded-xl cursor-pointer; /* Plus gros et arrondis */
+            background: linear-gradient(90deg, rgba(60,80,100,0.8), rgba(40,60,80,0.8)); /* Dégradé bleu-gris */
+            color: #87CEEB; /* Texte bleu ciel */
+            font-weight: bold;
+            font-size: 1.125rem; /* Texte plus grand */
+            transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4); /* Ombre plus prononcée */
+        }
+        .accordion-header:hover:not(.active) {
+            background: linear-gradient(90deg, rgba(70,90,110,0.9), rgba(50,70,90,0.9));
+            color: #E0E0E0;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+        }
+        .accordion-header.active {
+            background: linear-gradient(90deg, #FF6B6B, #FFA07A); /* Rose à Orange */
+            color: white;
+            box-shadow: 0 4px 20px rgba(255, 107, 107, 0.7);
+        }
+        .accordion-header svg {
+            transition: transform 0.3s ease;
+        }
+        .accordion-header.active svg {
+            transform: rotate(180deg);
+        }
+        .accordion-content {
+            @apply p-5 rounded-b-xl; /* Plus de padding et arrondis */
+            background-color: rgba(255,255,255,0.08); /* Fond légèrement plus clair */
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.5s ease-out; /* Animation pour l'accordéon */
+            border-top: 1px solid rgba(255, 107, 107, 0.2); /* Petite ligne de séparation */
+            box-shadow: inset 0 0 12px rgba(0,0,0,0.3);
+        }
+        .accordion-content.active {
+            max-height: 1500px; /* Valeur suffisante pour contenir le contenu */
+            transition: max-height 0.7s ease-in;
+        }
+
+        /* Style pour la scrollbar personnalisée */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #FF6B6B, #FFA07A);
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #FFD700, #FFA07A);
+        }
+
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <div class="bg-gradient-to-br from-gray-800 to-gray-900 p-8 rounded-xl shadow-2xl max-w-4xl w-full border border-pink-500/30">
+        <h1 class="text-4xl font-extrabold mb-4 text-center leading-tight glowing-text">
+            Développeur Python | Formation Complète 2025
+        </h1>
+        <p class="text-center text-gray-400 mb-8 text-sm">
+            <a href="https://www.udemy.com/course/developpeur-python-formation-complete/?couponCode=KEEPLEARNING" target="_blank" class="text-blue-400 hover:text-blue-300 underline transition-colors">
+                Accéder à la formation sur Udemy
+            </a>
+        </p>
+
+        <!-- Introduction -->
+        <p class="text-center text-gray-300 text-lg mb-10 leading-relaxed">
+            Bienvenue dans votre parcours pour devenir un développeur Python accompli ! Cette formation complète vous guidera à travers les bases, les concepts avancés, les projets pratiques, et même l'intégration de l'IA. Suivez votre progression, explorez les modules par thème, et maîtrisez Python étape par étape. Prêt à coder ? 🚀
+        </p>
+
+        <!-- Barre de progression -->
+        <div class="w-full bg-gray-700 rounded-full h-8 mb-8 overflow-hidden shadow-lg">
+            <div id="progressBar" class="h-full text-center text-xs text-white flex items-center justify-center rounded-full transition-all duration-500 ease-out" style="width: 0%;">
+                <span id="progressText" class="font-bold text-sm">0%</span>
+            </div>
+        </div>
+
+        <!-- Liste déroulante des thèmes -->
+        <div class="mb-16"> <!-- Augmentation de l'espace ici -->
+            <select id="theme-select" class="theme-select">
+                <!-- Les options seront générées ici par JavaScript -->
+            </select>
+        </div>
+        
+        <div id="tabs-content">
+            <!-- Le contenu des accordéons sera généré ici par JavaScript -->
+        </div>
+
+    </div>
+
+    <script>
+        // Structure des modules pour les onglets et accordéons
+        const structuredFormationModules = [
+            {
+                theme: "Introduction & Premiers Pas",
+                sections: [
+                    {
+                        title: "Découverte de la Programmation",
+                        modules: [
+                            "Est-ce que l’IA remplace les développeurs ?",
+                            "Comment bien débuter en programmation ?",
+                            "Quickstart : Apprenez tout de suite",
+                            "Félicitations : continuez sur votre lancée !",
+                            "Rejoignez la communauté !",
+                            "Vos cadeaux de bienvenue",
+                            "Installation de python (PC/MAC)",
+                            "Installation de Visual studio code (PC/MAC)",
+                            "Installation de Pycharm (PC/MAC)",
+                        ]
+                    },
+                    {
+                        title: "TRONC COMMUN : APPRENDRE LA PROGRAMMATION",
+                        modules: [
+                            "Apprenez les bases et créez votre premier programme",
+                            "Comment fonctionne la programmation ?",
+                            "Projet #1 : Premier programme <span class='latex-display'>débutant</span>",
+                            "Variable \"Nom\"",
+                            "Exercice de codage 1 : Variables \"chaines de caractères\" et print",
+                            "Exercice de codage 2 : Ligne vide et concaténation",
+                            "Correction de l'exercice \"Ligne vide et concaténation\"",
+                            "Conseil : Comment vous organiser ?",
+                            "Demander des données à l'utilisateur",
+                            "Exercice: \"Quel est votre age ?\"",
+                            "Conseil : Interface graphique ?",
+                            "Les commentaires dans le code",
+                            "Variable numérique",
+                            "Convertir une chaîne en entier",
+                            "Erreurs et gestion des exceptions",
+                            "Conseil : Fiche récap",
+                            "Bouée de secours : print, input, str, int, try",
+                            "Boucle While",
+                            "Améliorer notre programme avec la boucle",
+                            "Bouée de secours : boucle while",
+                            "Utiliser le debugger",
+                            "Exercice : Forcer à rentrer un nom",
+                            "Conseil : Combien de temps pour devenir développeur ?",
+                            "Améliorer notre programme : Fonction",
+                            "Bouée de secours : fonctions et return",
+                            "Exercice : Fonction demander le nom",
+                            "Variable globale et paramètre",
+                            "Bouée de secours : paramètres",
+                            "Exercice : fonction afficher",
+                            "Condition et variable « booleen »",
+                            "Condition « elif »",
+                            "Exercice : Conditions",
+                            "Condition ET / OU",
+                            "Conseil : Vos remarques",
+                            "La boucle « for »",
+                            "Nombre à virgules et paramètre optionnel",
+                            "Les chaines formatées",
+                            "Synthèse et idées",
+                            "Conseil : Utilisez l’IA pour vous aider dans votre apprentissage",
+                            "Projet #2 : \"Tortue\" : Apprenez Python avec une approche visuelle <span class='latex-display'>débutant</span>",
+                            "Création du projet",
+                            "Déplacer la tortue",
+                            "Exercice : Faire un escalier",
+                            "Exercice : Dessiner un carré",
+                            "Exercice : Plusieurs carrés",
+                            "Projet #3 : Le nombre magique <span class='latex-display'>débutant</span>",
+                            "Création du projet",
+                            "Exercice : demander nombre",
+                            "Exercice : condition",
+                            "Exercice : Boucle",
+                            "Exercice : Gérer l’entree invalide",
+                            "Cas d’erreur min/max",
+                            "Nombre aléatoire",
+                            "Limiter le nombre de vies : boucle while",
+                            "Limiter le nombre de vies : boucle for",
+                            "Projet #4 : Le jeu de maths <span class='latex-display'>débutant</span>",
+                            "Création du projet",
+                            "Exercice : Addition",
+                            "Exercice : Plusieurs questions",
+                            "Exercice : Points",
+                            "Exercice : Conditions",
+                            "Addition ou multiplication",
+                            "Conclusion",
+                            "Passez les examens et validez votre niveau en programmation Python",
+                            "Exercice pratique 1 : Examen #1 : Les bases du langage Python",
+                            "Exercice 1 : Epreuve de code #1 - Convertisseur",
+                            "Convertisseur - Correction",
+                            "Convertisseur - Analyse du code des participants",
+                            "Convertisseur - Améliorations avec les collections",
+                            "Exercice 2 : Epreuve de code #2 - Cuisson des oeufs",
+                            "Cuisson des oeufs - Correction",
+                            "Cuisson des oeufs - Analyse du code des participants",
+                            "Cuisson des oeufs - Améliorations avec les collections",
+                            "Exercice 3 : Epreuve de code #3 - Simon",
+                            "Simon - Correction",
+                            "Simon - Analyse du code des participants",
+                            "Simon - Améliorations avec les collections",
+                        ]
+                    }
+                ]
+            },
+            {
+                theme: "Les Fonctions",
+                sections: [
+                    {
+                        title: "Notions Fondamentales",
+                        modules: [
+                            "Introduction au module d'expertise sur les fonctions",
+                            "Appels de fonctions",
+                            "Créer une fonction",
+                            "Les paramètres",
+                            "Le return",
+                            "Refactoriser notre code",
+                            "Aller plus loin : Hierarchie",
+                            "Retourner plusieurs valeurs",
+                            "Types de paramètres et de retour",
+                            "Exercice : Tables de multiplications",
+                            "Projet #5 : Questionnaire V1 <span class='latex-display'>débutant</span>",
+                            "Exercice : Coder un questionnaire",
+                            "Refactoriser notre code",
+                            "Gérer un score",
+                            "Conclusion",
+                        ]
+                    },
+                    {
+                        title: "Notions Avancées",
+                        modules: [
+                            "Les Fonctions : Notions avancées",
+                            "Fonctions récursives",
+                            "Différence entre break et return",
+                            "Callbacks et lambdas",
+                            "Nombre variable de paramètres",
+                            "Quiz 1 : Examen #2 : Les Fonctions avec le langage Python",
+                        ]
+                    }
+                ]
+            },
+            {
+                theme: "Les Collections",
+                sections: [
+                    {
+                        title: "Types de Collections",
+                        modules: [
+                            "Les collections avec Python",
+                            "Tuples",
+                            "Listes",
+                            "Fonctions et tuples",
+                            "Les slices",
+                            "Exercice : Demander des noms de personnes",
+                            "Exercice : Algorithme « valeur la plus petite »",
+                            "Projet #6 : Pizzas V1 (listes) <span class='latex-display'>intermédiaire</span>",
+                            "Exercice : Afficher les pizzas",
+                            "Exercice : Première pizza, dernière pizza",
+                            "Exercice: Ajouter une pizza",
+                            "Exercice : Erreur si cette pizza existe déjà",
+                            "Trier la liste",
+                            "Exercice : Slices",
+                            "Evolutions et problématiques",
+                            "Python : Le dictionnaire",
+                            "Utilisation du dictionnaire",
+                            "Liste VS Dictionnaire : Exemple",
+                            "Introduction au module d'expertise sur les collections",
+                            "Projet #7 : Questionnaire V2 <span class='latex-display'>intermédiaire</span>",
+                            "Transformer les données",
+                            "Exercice : Parcourir les données",
+                            "Exercice : Améliorations",
+                            "Gestion des erreurs",
+                            "Notion de questionnaire et conclusion",
+                        ]
+                    },
+                    {
+                        title: "Notions Avancées",
+                        modules: [
+                            "Les collections - notions avancées : Introduction",
+                            "Append, extend, += et insert",
+                            "Précisions sur les slices",
+                            "Tris : Sort et sorted",
+                            "Opérations sur les éléments : min, max, in, sum",
+                            "Swapper deux éléments d’une liste",
+                            "Join et Split",
+                            "Index, find et count",
+                            "Les compréhensions de listes",
+                            "Any et All",
+                            "Tester si une chaine contient des chiffres (any, isdigit)",
+                            "Exercice : \"in\" insensible à la casse",
+                            "Exercice : Extraire les extensions",
+                            "Exercice : Nombre total de caractères",
+                            "Collections: Zip",
+                            "Le Set",
+                            "Quiz 2 : Examen #3 : Les Collections avec le langage Python",
+                        ]
+                    }
+                ]
+            },
+            {
+                theme: "POO avec Python",
+                sections: [
+                    {
+                        title: "Introduction et Bases",
+                        modules: [
+                            "POO avec Python : Intro",
+                            "Comprendre la programmation orientée objet",
+                            "Projet #8 : Vos premiers pas en POO <span class='latex-display'>intermédiaire</span>",
+                            "Création et utilisation de la classe Personne",
+                            "Exercice : ajouter l’age",
+                            "Debugger et ordre des appels",
+                            "Exercice : méthode \"estMajeur\"",
+                            "Exercice : demander le nom",
+                            "Mises en situation : Introduction",
+                            "Exercice : Mise en situation 1",
+                            "Exercice : Mise en situation 2",
+                            "Exercice : Mise en situation 3",
+                            "Liste d’objets",
+                            "Exercice : Présenter toutes les personnes",
+                            "Exercice : Mise en situation 4",
+                            "Nouvelle notion : Variable de classe",
+                            "Héritage",
+                            "Récap sur la POO",
+                            "Projet #9 : Pizzas V2 (objets) <span class='latex-display'>intermédiaire</span>",
+                            "Création de la classe Pizza",
+                            "Rajouter les ingrédients",
+                            "Exercice : Liste de pizzas",
+                            "Exercice : Végétarienne",
+                            "Exercice : Filtres",
+                            "Trier les pizzas",
+                            "PizzaPersonnalisee (Héritage)",
+                            "Exercice : Prix de la pizza personnalisée",
+                            "Exercice : Plusieurs Pizzas personnalisées",
+                            "Améliorations de la pizza personnalisée",
+                            "Conclusion",
+                        ]
+                    },
+                    {
+                        title: "Expertise en POO",
+                        modules: [
+                            "Introduction au module d'expertise sur la programmation orientée objet",
+                            "Penser \"orienté-objet\" : cas d’études",
+                            "Projet #10 : Questionnaire V3 <span class='latex-display'>intermédiaire</span>",
+                            "Exercice : Définir les entitées",
+                            "Exercice : Implémenter la classe question",
+                            "Exercice : Implémenter la classe questionnaire",
+                            "Remarque : utilisation de données brutes",
+                            "Conclusion",
+                            "IsInstance : vérifier les types",
+                            "Polymorphisme",
+                            "Héritage multiple",
+                            "Comparaison d’objets",
+                            "Copies d’objets",
+                            "__str__ et __repr__",
+                            "Méthodes d’instance, de classe et statiques",
+                            "Modificateurs d’accès",
+                            "Quiz 3 : Examen #4 : La POO avec le langage Python",
+                        ]
+                    }
+                ]
+            },
+            {
+                theme: "Les Algorithmes",
+                sections: [
+                    {
+                        title: "Challenges et Entretiens",
+                        modules: [
+                            "Module complémentaire : Les algorithmes avec Python",
+                            "PARTIE 1 : Les challenges de code",
+                            "Comment utiliser la plateforme ?",
+                            "Challenge #1 : La descente",
+                            "Challenge #2 : Power of Thor 1",
+                            "PARTIE 2 : Les tests en entretiens d'embauche",
+                            "Question entretien #1 : Inverser une chaine",
+                            "Question entretien #2 : Mot le plus court/plus long",
+                            "PARTIE 3 : Algorithme fondamental",
+                            "Algorithmes de tris : Le principe",
+                            "Tri par sélection",
+                            "Exercice pratique 2 : Examen Final \"Développeur Python\"",
+                        ]
+                    }
+                ]
+            },
+            {
+                theme: "Module IA : Devenez plus productif",
+                sections: [
+                    {
+                        title: "Utilisation de l'IA pour le Développement",
+                        modules: [
+                            "Module IA : devenez plus productif",
+                            "Corrigez vos erreurs et améliorez votre code",
+                            "Créez un programme avec l’IA (nombre magique avec tkinter)",
+                            "Créez un programme avec l’IA (pong avec pygame)",
+                            "Les limites de l’IA",
+                            "Créez votre assistant personnalisé",
+                            "Ecrivez votre code plus rapidement",
+                        ]
+                    },
+                    {
+                        title: "API : Génération de Contenu",
+                        modules: [
+                            "API : Génération de texte (une réponse)",
+                            "API : Génération de texte (dialogue)",
+                            "API : Génération d’images",
+                            "API : Génération audio (text to speech)",
+                        ]
+                    },
+                    {
+                        title: "Projet IA : Histoire Interactive",
+                        modules: [
+                            "Projet IA : Histoire intéractive",
+                            "Histoire intéractive : mise en place de l’intéractivité",
+                            "Histoire intéractive : extraction du texte",
+                            "Histoire intéractive : titre, image et voix",
+                            "Histoire intéractive : template HTML",
+                        ]
+                    }
+                ]
+            },
+            {
+                theme: "Environnements Python et Nouveautés",
+                sections: [
+                    {
+                        title: "Gestion des Environnements",
+                        modules: [
+                            "Les environnements avec Python",
+                            "Terminal et PIP",
+                            "Environements Virtuels (venv)",
+                            "WINDOWS : Gérer plusieurs configurations (Pyenv)",
+                            "MAC : Gérer plusieurs configurations (Pyenv)",
+                        ]
+                    },
+                    {
+                        title: "Nouveautés Python 3.9",
+                        modules: [
+                            "Les nouveautés du langage Python",
+                            "Nouveautés Python 3.9",
+                            "PEP 584 : Union de dictionnaires",
+                            "PEP 593 : Annotations",
+                            "PEP 616 : Préfixe et suffixe d’une chaine",
+                        ]
+                    },
+                    {
+                        title: "Nouveautés Python 3.10",
+                        modules: [
+                            "Nouveautés Python 3.10",
+                            "PEP 634 : Correspondance structurelle",
+                            "PEP 626: Amélioration des messages d’erreur",
+                            "PEP 604 : Union de types",
+                            "PEP 618 : Longueur des zip",
+                        ]
+                    }
+                ]
+            },
+            {
+                theme: "Projets Réels & Analyse de Code",
+                sections: [
+                    {
+                        title: "Analyse de Projets Existants",
+                        modules: [
+                            "Projet questionnaire persistance de Damien - Introduction",
+                            "Entretien et présentation du projet",
+                            "Analyse du code source",
+                            "Projet \"Paper boat\" de Paul - Interview",
+                            "Projet \"Paper boat\" de Paul - Analyse",
+                            "Projet \"Pizza Mama amélioré\" de Stéphane",
+                            "Projet \"Factures Excel\" de Tuncay",
+                            "Projet \"Site de restaurant\" de Sylvain",
+                        ]
+                    }
+                ]
+            },
+            {
+                theme: "Scripts d'Automatisation",
+                sections: [
+                    {
+                        title: "Manipulation de Fichiers",
+                        modules: [
+                            "Scripts d’automatisation - Introduction",
+                            "Fichiers texte : Principe et écriture d’un fichier",
+                            "Fichiers texte : Exercice \"Ecrire une liste de chiffres\"",
+                            "Fichiers texte : Lire des fichiers",
+                            "Fichiers texte : Erreur \"Fichier absent\"",
+                            "Fichiers texte : Chemins, répertoires et suppression",
+                            "Manipuler des données au format JSON",
+                        ]
+                    },
+                    {
+                        title: "Bases de Données",
+                        modules: [
+                            "Bases de données : Introduction",
+                            "Bases de données : Le langage SQL",
+                            "Bases de données : Créer une base SQLite avec Python",
+                            "Bases de données : Exercice \"Requêtes SQL\"",
+                            "Bases de données : Récupérer les données",
+                        ]
+                    },
+                    {
+                        title: "Fichiers Avancés & Réseau",
+                        modules: [
+                            "Fichiers PDF : Combiner des pages",
+                            "Fichiers PDF : Extraire le texte",
+                            "Fichiers Excels : Premiers pas",
+                            "Fichiers Excels : Lire les données de plusieurs fichiers",
+                            "Fichiers Excels : Générer un fichier",
+                            "Fichiers Excels : Ajouter un graphique",
+                            "Compresser et décompresser des fichiers Zip",
+                            "Envoyer des mails",
+                            "Requests : Faire des appels réseau",
+                            "Requests : Télécharger une image",
+                        ]
+                    }
+                ]
+            },
+            {
+                theme: "Projet #11 : Scraping",
+                sections: [
+                    {
+                        title: "Bases du Scraping",
+                        modules: [
+                            "Projet #11 : Scraping - Introduction",
+                            "Le principe du scraping",
+                            "Création du projet et installation",
+                            "Premiers pas en scraping : extraire le titre",
+                            "Exercice : Extraire la description",
+                            "Exercice : Extraire la source de l’image",
+                            "Conclusion",
+                        ]
+                    }
+                ]
+            },
+            {
+                theme: "Compilation Python en Exécutables",
+                sections: [
+                    {
+                        title: "Méthodes de Compilation",
+                        modules: [
+                            "Compilez vos scrips Python en exécutables - Introduction",
+                            "WINDOWS : Générez votre script en exécutable (.exe)",
+                            "MAC : Générez votre script en exécutable",
+                            "Alternative : publiez vos applications pour windows",
+                        ]
+                    }
+                ]
+            },
+            {
+                theme: "Parcours Hacking Éthique avec Python",
+                sections: [
+                    {
+                        title: "Introduction à la Cyber Sécurité",
+                        modules: [
+                            "Parcours hacking éthique avec Python : introduction",
+                            "Qu’est-ce que le hacking éthique et la cyber sécurité ?",
+                            "Techniques de hackers : les attaques les plus courantes",
+                        ]
+                    },
+                    {
+                        title: "Projet #13 : Les Sockets Réseau",
+                        modules: [
+                            "Backdoor Python : Présentation de l’attaque que l’on va réaliser",
+                            "Avertissement : Responsabilité et respect des règles",
+                            "Projet #13 : Les sockets réseau avec Python",
+                            "Création du serveur",
+                            "Création du client et connection au serveur",
+                            "Exercice : Gestion d’erreur du client",
+                            "Amélioration du client : réessayer la connexion",
+                            "Echanger des données",
+                            "Exercice : créer un chat interposé",
+                        ]
+                    },
+                    {
+                        title: "Projet #14 : Terminal avec Subprocess",
+                        modules: [
+                            "Projet #14 : Créer un terminal avec subprocess",
+                            "Le terminal et commandes courantes",
+                            "Executer des commandes depuis Python (subprocess.run)",
+                            "Récupérer la sortie",
+                            "Exercice : Demander les commandes à l’utilisateur",
+                            "Changer de répertoire",
+                            "Exercice : cas du répertoire invalide",
+                        ]
+                    },
+                    {
+                        title: "Projet #15 : Backdoor",
+                        modules: [
+                            "Projet #15 : \"Backdoor\" - Introduction",
+                            "Mise en place du projet",
+                            "Exercice : Envoyer le résultat de la commande",
+                            "Exercice : Corriger le bug de la commande vide",
+                            "Problème de la réponse trop grande (handshake)",
+                            "Récupérer les informations du système",
+                            "Exercice : gérer le changement de répertoire",
+                            "Récupérer des fichiers",
+                            "Faire une capture d’écran avec Python",
+                            "Exercice : Récupérer une capture d’écran",
+                            "Executer la backdoor sur une machine distante",
+                        ]
+                    }
+                ]
+            },
+            {
+                theme: "PARCOURS #3 - PRO : DEVENIR DÉVELOPPEUR WEB",
+                sections: [
+                    {
+                        title: "HTML/CSS : Les Bases",
+                        modules: [
+                            "<span class='latex-display'>PARCOURS #3 - PRO : DEVENIR DÉVELOPPEUR WEB</span>",
+                            "Comprendre les technologies du web",
+                            "Pourquoi apprendre HTML et CSS dans une formation Python ?",
+                            "HTML/CSS : Objectifs",
+                            "Les bases du web avec HTML5",
+                            "Installer les outils",
+                            "Astuce : Live Server",
+                            "HTML : Le principe",
+                            "HTML : Notre première page et notion de balises",
+                            "HTML : Body et head",
+                            "HTML : Propriétés, liens et images",
+                            "HTML : Les listes",
+                            "Exercice « Recette du gateau au chocolat »",
+                            "HTML : Les tables",
+                            "Exercice « Ajouter une table à notre recette »",
+                            "HTML : Div et Span",
+                            "Observer le code source",
+                            "Aller plus loin",
+                            "Les bases du web avec CSS3",
+                            "Couleurs et Police",
+                            "Ecrire le CSS dans un fichier séparé ?",
+                            "Sélecteurs (Id, Class)",
+                            "Structurer notre document (margin, padding...)",
+                            "Propriété \"Display\"",
+                            "Exercice : Centrer la catégorie",
+                            "Exercice : Rajouter un séparateur",
+                            "Propriété \"Position\"",
+                            "Exercice : Résoudre le problème d'affichage",
+                            "Séparer notre fichier de style",
+                            "Limiter la hauteur de l'image (object-fit)",
+                            "Créer les colonnes (float)",
+                            "Style des titres des colonnes (border)",
+                            "Exercice : Style des ingrédients",
+                            "Items \"Préparation\" (border-radius)",
+                            "Propriété \"Overflow\"",
+                            "Finalisation : \"Shadow\" et remarques",
+                            "Publier votre site gratuitement",
+                        ]
+                    },
+                    {
+                        title: "Responsive Design",
+                        modules: [
+                            "Le responsive design",
+                            "Problématiques et préparation",
+                            "Adapter les marges de notre contenu",
+                            "Exercice : Adapter la table info",
+                            "Disposition des colonnes",
+                            "Cas des écrans trop grands",
+                            "Mettre à jour votre publication",
+                        ]
+                    },
+                    {
+                        title: "Projet #16 : Votre Site Web Pro V1",
+                        modules: [
+                            "Projet #16 : Votre site web pro V1",
+                            "Structure du projet",
+                            "Cover : Background",
+                            "Cover : Image et titres",
+                            "Cover : Infos de contact",
+                            "Exercice : Bouton « Me contacter »",
+                            "CSS : Les variables",
+                            "Finalisation du cover",
+                            "Structurer notre page (sections)",
+                            "Exercice : Compléter la première section",
+                            "Section « En savoir plus »",
+                            "Section porfolio : Première colonne",
+                            "Exercice : Portfolio - Rajouter la deuxième colonne",
+                            "Exercice : Frame « Parlons de votre projet »",
+                        ]
+                    },
+                    {
+                        title: "Projet #17 : Votre Site Web Pro V2",
+                        modules: [
+                            "Projet #17 : Votre site web pro V2",
+                            "Exercice : Création de la deuxieme page",
+                            "Structure de la page",
+                            "Exercice : Création du header",
+                            "Exercice : Section titre",
+                            "Exercice: Section contenu",
+                            "Code HTML commun (iFrame)",
+                            "Finalisation",
+                        ]
+                    },
+                    {
+                        title: "Projet #18 : Votre Site Web Pro V3 & Hébergement",
+                        modules: [
+                            "Projet #18 : Votre site web pro V3",
+                            "Index : Adaptations générales",
+                            "Exercice : Colonnes",
+                            "Exercice : Frame",
+                            "Exercice : Corriger le header",
+                            "Portfolio : Adaptations générales",
+                            "Savoir investiguer et debugger un problème d'affichage",
+                            "Votre site web pro - Hébergement",
+                            "Hébergement + Nom de domaine",
+                            "Publiez vos fichiers",
+                            "Félicitations !",
+                        ]
+                    },
+                    {
+                        title: "Projet #19 : Pizza Mama (Django)",
+                        modules: [
+                            "Projet #19 : Pizza Mama (Django)",
+                            "Django : Le principe",
+                            "Création du projet",
+                            "Création de l’app « menu » et du modèle pizzas",
+                            "Migrations de la base de données",
+                            "Observer la base de données (sqlilte)",
+                            "Interface d’administration",
+                            "Ajouter des données (pizzas)",
+                            "Améliorer notre interface d’administration",
+                            "Créer la vue",
+                            "Remarque : Erreur à la racine",
+                            "Lire les objets de la base de données",
+                            "Debugger avec Django",
+                            "Exercice : Rajouter le prix",
+                            "Créer un template",
+                            "Passer les données au template",
+                            "Exercice : Afficher les prix",
+                            "Maquette de l’écran menu",
+                            "Rajouter une feuille de style CSS",
+                            "Rajouter des images",
+                            "Adapter l’image de fond à la fenêtre",
+                            "Exercice : Rajouter le logo",
+                            "Style du titre h1",
+                            "Style des noms de pizzas",
+                            "Exercice : Rajouter le prix et les ingrédients",
+                            "Améliorer le prix : décimales et alignement",
+                            "Exercice : Afficher le badge « Végétarienne »",
+                            "Améliorations : trier et limiter la largeur",
+                            "Rajouter un overlay à l’image de fond",
+                            "Exercice : Page principale vide",
+                            "Exercice : Créer la page d’accueil",
+                            "Lien vers le menu",
+                            "Exercice : Lien dans l’image de logo",
+                            "Conclusion",
+                        ]
+                    },
+                    {
+                        title: "Déploiement et API REST",
+                        modules: [
+                            "Introduction", // For deployment
+                            "Création du compte",
+                            "Préparation du projet et envoi des fichiers",
+                            "Configuration et publication",
+                            "Gestion des erreurs",
+                            "A propos de cette méthode alternative",
+                            "Introduction", // For GIT
+                            "Création du compte et installation",
+                            "Préparer notre projet (Checklist)",
+                            "GIT | Le principe",
+                            "Remarque si vous êtes sur MAC",
+                            "Publication",
+                            "API REST | Le principe",
+                            "Le format JSON",
+                            "Création de notre API",
+                            "Publier la mise à jour",
+                            "Consommer notre API",
+                        ]
+                    }
+                ]
+            },
+            {
+                theme: "PARCOURS #4 - PRO : DEVENIR DÉVELOPPEUR APPLICATIF (MULTIPLATEFORMES)",
+                sections: [
+                    {
+                        title: "Installation Kivy et Layouts",
+                        modules: [
+                            "<span class='latex-display'>PARCOURS #4 - PRO : DEVENIR DÉVELOPPEUR APPLICATIF</span> (MULTIPLATEFORMES)",
+                            "Vérifiez votre version de Python avant l'installation",
+                            "Kivy : Installation PC Windows",
+                            "Kivy : Installation Mac",
+                            "Projet #20 : Le Lab V1 (Layouts)",
+                            "Creation du projet",
+                            "Bouton et Label",
+                            "BoxLayout",
+                            "Size_hint et Pos_hint",
+                            "Imbriquer un layout",
+                            "AnchorLayout",
+                            "GridLayout",
+                            "StackLayout",
+                            "ScrollView",
+                            "PageLayout",
+                            "Conclusion",
+                        ]
+                    },
+                    {
+                        title: "Contrôles Kivy",
+                        modules: [
+                            "Projet #21 : Le Lab V2 (Contrôles)",
+                            "Click du bouton",
+                            "Exercice: Faire un compteur",
+                            "Police d’écriture personnalisée",
+                            "Toggle Button",
+                            "Exercice : Activer/désactiver le compteur",
+                            "Bouton désactivé (disabled) ",
+                            "Switch",
+                            "Slider",
+                            "Exercice: Afficher la valeur du slider",
+                            "Exercice: Activation du slider",
+                            "Progress bar",
+                            "TextInput",
+                            "Images",
+                        ]
+                    },
+                    {
+                        title: "Navigation & Canvas",
+                        modules: [
+                            "Projet #22 : Le Lab V3 (Navigation)",
+                            "Organisation en plusieurs fichiers",
+                            "Ecrans et navigation",
+                            "Navigation Screen Manager",
+                            "ActionBar",
+                            "BoxLayout avec ActionBar",
+                            "Exercice : Menu Principal",
+                            "Tabs",
+                            "Projet #23 : Le Lab V4 (Canvas)",
+                            "Rectangle et Ellipse",
+                            "Ligne",
+                            "Exercice : Croix",
+                            "Lines (Cercle, ellipse, rectangle) et couleurs",
+                            "Canvas dans le code",
+                            "Déplacer le rectangle",
+                            "Exercice: bord de l’écran",
+                            "Balle et animation",
+                            "Exercice : Faire rebondir la balle",
+                            "Coordonnées et RelativeLayout",
+                            "Exercice : Drapeau",
+                            "PageLayout: Couleur de fond",
+                            "Exercice : Créer le menu canvas",
+                        ]
+                    },
+                    {
+                        title: "Projet #24 : Pizzas V1 (version graphique)",
+                        modules: [
+                            "Projet #24 : Pizzas V1 (version graphique)",
+                            "Création du projet et des données",
+                            "Afficher une Pizza (PizzaWidget)",
+                            "Exercice: Afficher toutes les données",
+                            "Exercice : Layout PizzasWidget",
+                            "Aligner le texte",
+                            "Créer le badge",
+                            "Style des textes",
+                            "Exercice : Debuger le layout",
+                            "Image de fond",
+                            "Exercice : Finaliser l’interface",
+                            "Remarque : Encodage des caractères",
+                        ]
+                    },
+                    {
+                        title: "Projet #25 : Pizzas V2 (version graphique) & Galaxy V1",
+                        modules: [
+                            "Projet #25 : Pizzas V2 (version graphique)",
+                            "Récupérer les données du serveur (GetPizzas)",
+                            "Exercice: Formater les données",
+                            "Remonter les données à l’interface graphique",
+                            "Cas d’erreur : pas de connexion au serveur",
+                            "Exercice : Afficher un bandeau d’erreur",
+                            "Les fichiers",
+                            "Persistance des données",
+                            "Exercice : Debug « pizzas.json »",
+                            "Galaxy v1 : Présentation du projet",
+                            "Création du projet",
+                            "Point de perspective",
+                            "Lignes verticales",
+                            "Principe: Transformation en perspective",
+                            "Implémenter la transformation",
+                            "Exercice: Recentrer le terrain",
+                            "Lignes horizontales",
+                            "Perspective des lignes horizontales",
+                            "Mouvement : avancer dans le terrain",
+                            "Delta time",
+                            "Exercice: Déplacement latéral",
+                            "Exercice: Appuis sur l'écran",
+                            "Touches du clavier",
+                        ]
+                    },
+                    {
+                        title: "Galaxy V2 & V3",
+                        modules: [
+                            "Galaxy v2 : Présentation du projet",
+                            "Structurer notre code",
+                            "Coordonnées : tiles et lignes",
+                            "Exercice : Line Y from index",
+                            "Afficher un tile",
+                            "Faire avancer le tile",
+                            "Afficher plusieurs tiles",
+                            "Tiles : Génération infinie",
+                            "Génération aléatoire du terrain",
+                            "Exercice : Ne pas sortir du terrain",
+                            "Exercice : Démarrer par une ligne droite",
+                            "Exercice : Afficher le vaisseau",
+                            "Exercice : Corriger la vitesse du jeu",
+                            "Collisions",
+                            "Galaxy v3 : Présentation du projet",
+                            "Etat « Game Over »",
+                            "Mettre en place le menu",
+                            "Démarrage du jeu",
+                            "Redémarrer le jeu",
+                            "Finaliser le menu",
+                            "Exercice: Rajouter l’image de fond",
+                            "Exercice Score",
+                            "Exercice : Ajouter les sons",
+                        ]
+                    },
+                    {
+                        title: "Mr Beat V1, V2 & V3",
+                        modules: [
+                            "Mr Beat v1 : Présentation du projet",
+                            "Principe",
+                            "Installation",
+                            "Creation du projet",
+                            "Creation du widget Track",
+                            "Exercice: « Nombre de tracks dynamique »",
+                            "SoundKit Service",
+                            "Exercice: Nombre de tracks",
+                            "Track : Afficher le nom du son",
+                            "Exercice : Ajouter Play/Stop",
+                            "Charger les sons",
+                            "Principe: Jouer un son wav",
+                            "IMPORTANT : Remplacez tostring par tobytes",
+                            "Structure de base",
+                            "Passer les samples wav à l’audio source",
+                            "Implémenter l’audio source one shot",
+                            "Bouton du « track » : Jouer le son",
+                            "One shots : Utiliser qu’une seule audio source",
+                            "Track audio source et bpm",
+                            "Track audio source - Implémentation",
+                            "Track audio source - lecture complète du son",
+                            "Relier les steps de la UI au track",
+                            "Synchroniser les tracks",
+                            "Exercice : Lancer le Mixeur",
+                            "Exercice : Relier le mixeur à la UI",
+                            "Exercice : Pourquoi le son est joué au démarrage ?",
+                            "Synthèse",
+                            "Mr Beat v2 : Présentation du projet",
+                            "PlayIndicatorWidget : Afficher la position",
+                            "PlayIndicatorWidget: Disabled et couleurs",
+                            "Exercice: implémenter set_current_step_index",
+                            "Relier le current step avec le mixeur audio",
+                            "Exercice : Boutons Play et Stop",
+                            "Exercice : UI BPM",
+                            "Changer le BPM du mixeur",
+                            "Optimiser notre moteur audio",
+                            "Profiler notre optimisation",
+                            "Implémenter l’optimisation",
+                            "Overflow",
+                            "Correction du BPM",
+                            "Mr Beat v3 : Présentation du projet",
+                            "Images pour les step buttons",
+                            "Exercice: Alterner tous les 4 steps",
+                            "Exercice : Sound button et separator",
+                            "Background",
+                            "Exercice : PlayIndicator",
+                            "Exercice: TopLayout",
+                            "Placer les éléments dans le TopLayout",
+                            "Finaliser le TopLayout",
+                            "Polices d’écriture",
+                            "Améliorations du layout",
+                            "ScrollView",
+                            "Remarques et idées",
+                        ]
+                    },
+                    {
+                        title: "Packaging et Publication",
+                        modules: [
+                            "Packager votre application pour Android - Introduction",
+                            "Installation",
+                            "Configuration de la VM",
+                            "Compiler l'APK",
+                            "Configuration du téléphone",
+                            "Déployer",
+                            "Publier sur le Play Store - Introduction",
+                            "Préparation du compte et de l’application",
+                            "Compilation de l’APK de production",
+                            "Publication sur le PlayStore",
+                            "Packager votre application pour iOS - Introduction",
+                            "Installer XCode",
+                            "Configuration du build",
+                            "Compiler le projet",
+                            "Lancer sur un iPhone (compte payant)",
+                            "Lancer sur un iPhone (compte Gratuit)",
+                            "Publier sur l’AppStore - Introduction",
+                            "Compte et profil de distribution",
+                            "Préparation du projet",
+                            "Ecran de lancement et icone",
+                            "Fiche du store et publication",
+                        ]
+                    },
+                    {
+                        title: "Immersion Pro & Tests",
+                        modules: [
+                            "L'immersion Pro : Introduction",
+                            "GIT : Introduction",
+                            "Installation de GIT",
+                            "Créer et utiliser notre repo GIT",
+                            "Créer un compte Github",
+                            "Ajouter notre repo sur GitHub",
+                            "Intégration dans Visual Studio Code",
+                            "Travailler à plusieurs",
+                            "Récap : Commandes GIT",
+                            "La mission : Introduction",
+                            "Optionnel : indices",
+                            "Mettre en place le repo GIT",
+                            "Corriger le script d’import",
+                            "Charger le fichier Json et poser une question",
+                            "Lancer le questionnaire",
+                            "Afficher le numéro de la question",
+                            "Passer le nom du fichier en ligne de commande",
+                            "Finalisation",
+                            "Les tests : Introduction",
+                            "Tests fonctionnels",
+                            "Tests unitaires avec unittest",
+                            "Test unitaire : Problématique de input",
+                            "Test unitaire : Question",
+                            "Exercice : Test unitaire Questionnaire",
+                            "Test unitaire : Format invalide",
+                            "Exercice Test unitaire Import",
+                            "Penser comme un développeur : Introduction",
+                            "Parcours et état d’esprit",
+                            "Bonus"
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // Pour maintenir l'indexation de localStorage, on crée une liste plate de tous les modules
+        const formationModulesFlat = structuredFormationModules.flatMap(theme =>
+            theme.sections.flatMap(section => section.modules)
+        );
+
+        const themeSelect = document.getElementById('theme-select');
+        const tabsContent = document.getElementById('tabs-content');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+
+        let totalModules = formationModulesFlat.length;
+        let completedModules = 0;
+
+        function updateProgressBar() {
+            completedModules = 0;
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    completedModules++;
+                }
+            });
+
+            const percentage = totalModules > 0 ? (completedModules / totalModules) * 100 : 0;
+            progressBar.style.width = `${percentage.toFixed(0)}%`;
+            progressText.textContent = `${percentage.toFixed(0)}%`;
+
+            const checkboxStates = Array.from(checkboxes).map(cb => cb.checked);
+            localStorage.setItem('formationProgress', JSON.stringify(checkboxStates));
+        }
+
+        function loadCheckboxStates() {
+            const savedStates = localStorage.getItem('formationProgress');
+            if (savedStates) {
+                const checkboxStates = JSON.parse(savedStates);
+                const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+                checkboxes.forEach((checkbox, index) => {
+                    if (checkboxStates[index] !== undefined) {
+                        checkbox.checked = checkboxStates[index];
+                    }
+                });
+            }
+            updateProgressBar();
+        }
+
+        // Fonction pour afficher le contenu du thème sélectionné
+        function showSelectedThemeContent(selectedThemeIndex) {
+            tabsContent.innerHTML = ''; // Nettoyer le contenu précédent
+
+            const themeData = structuredFormationModules[selectedThemeIndex];
+            const themeNumber = selectedThemeIndex + 1;
+
+            themeData.sections.forEach((sectionData, sectionIndex) => {
+                const accordionId = `theme-${selectedThemeIndex}-section-${sectionIndex}`;
+                const subSectionNumber = sectionIndex + 1;
+
+                // Création de l'en-tête de l'accordéon
+                const accordionHeader = document.createElement('div');
+                accordionHeader.id = `accordion-header-${accordionId}`;
+                accordionHeader.className = 'accordion-header';
+                accordionHeader.innerHTML = `
+                    <span>${themeNumber}.${subSectionNumber}. ${sectionData.title}</span>
+                    <svg class="w-5 h-5 transition-transform transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                `;
+                accordionHeader.addEventListener('click', () => toggleAccordion(accordionId));
+                tabsContent.appendChild(accordionHeader);
+
+                // Création du contenu de l'accordéon (liste des modules)
+                const accordionContent = document.createElement('div');
+                accordionContent.id = `accordion-content-${accordionId}`;
+                accordionContent.className = 'accordion-content';
+
+                // Trouver l'index de début pour la numérotation globale des modules dans cette section
+                let currentGlobalModuleIndex = 0;
+                for (let i = 0; i < selectedThemeIndex; i++) {
+                    structuredFormationModules[i].sections.forEach(sec => {
+                        currentGlobalModuleIndex += sec.modules.length;
+                    });
+                }
+                for (let i = 0; i < sectionIndex; i++) {
+                    currentGlobalModuleIndex += themeData.sections[i].modules.length;
+                }
+
+
+                sectionData.modules.forEach(moduleTitle => {
+                    const listItemContainer = document.createElement('div');
+                    listItemContainer.className = 'custom-list-item-container';
+
+                    const formattedNumber = (currentGlobalModuleIndex + 1).toString().padStart(3, '0');
+
+                    const numberSpan = document.createElement('span');
+                    numberSpan.className = 'custom-list-number';
+                    numberSpan.textContent = formattedNumber + '.';
+
+                    const checkbox = document.createElement('input');
+                    checkbox.type = 'checkbox';
+                    checkbox.className = 'custom-checkbox';
+                    checkbox.id = `module-checkbox-${currentGlobalModuleIndex}`;
+
+                    checkbox.addEventListener('change', updateProgressBar);
+
+                    const contentSpan = document.createElement('span');
+                    contentSpan.className = 'custom-list-content';
+                    contentSpan.innerHTML = moduleTitle;
+
+                    listItemContainer.appendChild(numberSpan);
+                    listItemContainer.appendChild(checkbox);
+                    listItemContainer.appendChild(contentSpan);
+                    accordionContent.appendChild(listItemContainer);
+
+                    currentGlobalModuleIndex++;
+                });
+                tabsContent.appendChild(accordionContent);
+            });
+            loadCheckboxStates(); // Recharger l'état des checkboxes pour le thème affiché
+            localStorage.setItem('activeThemeIndex', selectedThemeIndex); // Sauvegarder le thème actif
+        }
+
+        // Fonction pour toggle un accordéon
+        function toggleAccordion(accordionId) {
+            const header = document.getElementById(`accordion-header-${accordionId}`);
+            const content = document.getElementById(`accordion-content-${accordionId}`);
+            const isActive = content.classList.contains('active');
+
+            // Fermer tous les autres accordéons
+            document.querySelectorAll('.accordion-content').forEach(accContent => {
+                if (accContent.id !== `accordion-content-${accordionId}`) {
+                    accContent.classList.remove('active');
+                    const correspondingHeader = accContent.previousElementSibling;
+                    if (correspondingHeader && correspondingHeader.classList.contains('active')) {
+                        correspondingHeader.classList.remove('active');
+                    }
+                }
+            });
+
+            // Toggle l'accordéon actuel
+            if (isActive) {
+                content.classList.remove('active');
+                header.classList.remove('active');
+            } else {
+                content.classList.add('active');
+                header.classList.add('active');
+            }
+        }
+
+        // Génération des options de la liste déroulante
+        structuredFormationModules.forEach((themeData, themeIndex) => {
+            const option = document.createElement('option');
+            const formattedThemeName = themeData.theme.charAt(0).toUpperCase() + themeData.theme.slice(1).toLowerCase();
+            option.value = themeIndex;
+            option.textContent = `${themeIndex + 1}. ${formattedThemeName}`;
+            themeSelect.appendChild(option);
+        });
+
+        // Écouteur d'événement pour la liste déroulante
+        themeSelect.addEventListener('change', (event) => {
+            showSelectedThemeContent(parseInt(event.target.value));
+        });
+
+        // Charger le thème actif ou afficher le premier par défaut au chargement de la page
+        const savedThemeIndex = localStorage.getItem('activeThemeIndex');
+        const initialThemeIndex = savedThemeIndex !== null ? parseInt(savedThemeIndex) : 0;
+        themeSelect.value = initialThemeIndex; // Sélectionner l'option correspondante
+        showSelectedThemeContent(initialThemeIndex); // Afficher le contenu du thème initial
+
+        // Charger l'état des cases à cocher et mettre à jour la barre de progression (après que le contenu est généré)
+        loadCheckboxStates();
+    </script>
+</body>
+</html>
